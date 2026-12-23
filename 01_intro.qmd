@@ -1,0 +1,12 @@
+---
+title: "Chapter 1: Introduction"
+---
+
+## はじめに
+
+このノートは、Chaisemartin and D'Hautfoeulle (2026)「Causal Inference with Differences-in-Differences」(以下CDH)の内容を理解するための補助資料です。CDHは、差分の差分法（Difference-in-Differences, DiD）の理論的な側面を深く掘り下げた論文であり、特に複雑な設定や一般化されたDiDの推定方法について詳しく説明しています。
+
+## 準備
+
+各自のPC(WindowsかMacを想定)の好きな場所に`Causal_Inference_DiD`というフォルダを作成し，Visual Studio CodeやAntigravity、Positronにおいて、そのフォルダを作業ディレクトリにしていることを想定しています。この文章の意味が分からない人は，Rの入門書を確認してください。
+さらに`Causal_Inference_DiD`フォルダの中に`data`というフォルダを作成し，そこにテキストで使うデータファイルを保存してある，という前提で進めます。

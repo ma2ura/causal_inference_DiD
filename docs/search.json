@@ -1,0 +1,174 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Preface",
+    "section": "",
+    "text": "0.1 なぜこの本を書いたのか？\nこのノートは、Chaisemartin and D’Hautfoeulle (2026)「Causal Inference with Differences-in-Differences」(以下CDH)の内容を理解するための補助資料です。\n本書のサポートサイトは、https://credible-answers.github.io/did_book/\n多くの研究課題は、因果推論（すなわち、ある処置が結果に与える影響を推定すること）の枠組みに当てはまります。 ランダム化比較試験（RCT）はこうした疑問に答えるための確立されたツールですが、中にはRCTを用いて研究することが困難、あるいは不可能な課題もあります。 例えば、輸入国の雇用に与える因果効果を測定するために、特定の国だけ中国からの輸入をランダムに増やす、といったことは不可能です。 その代わりに、この種の「難しい」因果推論の疑問に答えるため、ほぼ2世紀にわたって差の差法（DID）が用いられてきました。 現在では、DIDはおそらく経済学や政治学で最も一般的な因果推論手法であり、医学、疫学、社会学でも広く普及しています。 この手法の核心となるアイデアは単純ですが、実務家がDIDを使おうとする際には多くの疑問が生じます。なぜなら、処置の実施方法やデータそのものが、古典的な（標準的な）DIDモデルのすべての仮定を満たすことはほとんどないからです。 近年の計量経済学の方法論研究はこれらの疑問に取り組んでおり、従来の標準的な慣行に疑問を投げかけるような答えを導き出しています。 本書の目的は、この近年の文献を徹底的かつ統一的に要約し、実務家向けの「すべきこと・すべきでないこと（dos and don’ts）」のリストを提示し、今後の研究における有望な方向性を強調することです。 そうすることで、研究慣行を改善・標準化し、研究者が難しい因果推論の疑問に対してより信頼性の高い答えを出せるよう支援したいと考えています。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "01_intro.html",
+    "href": "01_intro.html",
+    "title": "2  Chapter 1: Introduction",
+    "section": "",
+    "text": "2.1 はじめに\nこのノートは、Chaisemartin and D’Hautfoeulle (2026)「Causal Inference with Differences-in-Differences」(以下CDH)の内容を理解するための補助資料です。CDHは、差分の差分法（Difference-in-Differences, DiD）の理論的な側面を深く掘り下げた論文であり、特に複雑な設定や一般化されたDiDの推定方法について詳しく説明しています。",
+    "crumbs": [
+      "Part 1: Introduction and Setup",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1: Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "01_intro.html#準備",
+    "href": "01_intro.html#準備",
+    "title": "2  Chapter 1: Introduction",
+    "section": "2.2 準備",
+    "text": "2.2 準備\n各自のPC(WindowsかMacを想定)の好きな場所にCausal_Inference_DiDというフォルダを作成し，Visual Studio CodeやAntigravity、Positronにおいて、そのフォルダを作業ディレクトリにしていることを想定しています。この文章の意味が分からない人は，Rの入門書を確認してください。 さらにCausal_Inference_DiDフォルダの中にdataというフォルダを作成し，そこにテキストで使うデータファイルを保存してある，という前提で進めます。",
+    "crumbs": [
+      "Part 1: Introduction and Setup",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Chapter 1: Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#for-whom-did-we-write-this-book",
+    "href": "index.html#for-whom-did-we-write-this-book",
+    "title": "Preface",
+    "section": "0.2 For whom did we write this book?",
+    "text": "0.2 For whom did we write this book?\nThe book’s target readership is broad. The introduction chapter gives a gentle introduction to DID basics and to the recent DID literature, while Chapter 3 gives a thorough introduction to the canonical DID model. That material may be well suited to advanced undergraduates students. The subsequent chapters go in depth into the recent methodological developments, and may be better suited to graduate students, and to researchers who want to catch up with the recent literature. More advanced readers may skip the book’s introduction, as they may already be familiar with that material. The core sections of the book are rather self-contained. Yet, some familiarity with Chapter 3 of Angrist and Pischke (2009), and in particular with the concept of a so-called saturated regression, will prove useful. Sections and paragraphs whose titles end with a star correspond to non-core and / or technically more difficult material, which readers may skip when reading the book for the first time. Such starred material sometimes assumes more advanced prior knowledge from the reader.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#pedagogy-thinking-face-questions.",
+    "href": "index.html#pedagogy-thinking-face-questions.",
+    "title": "Preface",
+    "section": "0.3 Pedagogy: “thinking-face” questions.",
+    "text": "0.3 Pedagogy: “thinking-face” questions.\nAs we realize that the book’s formalism may be intimidating, we have included throughout the book more than a hundred questions, tagged with a “thinking-face”, to help the reader make sense of notation, understand concepts, and follow derivations. Those questions do not bear on topics covered earlier in the book. Rather, they bear on what comes next, just after the question. A large body of research in cognitive science shows that quizzine learners on topics the instructor has not covered yet, in the spirit of Socrates’ maieutics, improves their learning more than quizzing them on topics the instructor has just covered. The thinking-face questions are an essential element of the book’s pedagogy. An instructor may ask those questions in class, giving students a couple of minutes to discuss them with their classroom neighbors, before reviewing the solution. Similarly, students reading the book together in a reading group may discuss the question for a couple of minutes. Readers studying the book on their own may stop their reading for a couple of minutes to think about those questions when they encounter one.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#pedagogy-computer-questions.",
+    "href": "index.html#pedagogy-computer-questions.",
+    "title": "Preface",
+    "section": "0.4 Pedagogy: computer questions.",
+    "text": "0.4 Pedagogy: computer questions.\nChapters 3 to 8 each have an empirical running example used throughout the chapter, and include around 50 questions, tagged with the image of a computer, asking the reader to perform an estimation on the corresponding dataset. Stata and R codes to perform that estimation are given in the question’s solution, and Stata, R, and Python datasets and dofiles to perform those empirical exercises can be found on the book’s companion website, available at https://credible-answers.github.io/did_book/. Conducting these estimations will help readers translate the theoretical concepts introduced in the book into practical applications. Many estimations leverage user-written commands, which you will need to install. Some of those commands have dependencies, which you will also need to install.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#navigating-the-book-table-of-contents-and-index.",
+    "href": "index.html#navigating-the-book-table-of-contents-and-index.",
+    "title": "Preface",
+    "section": "0.5 Navigating the book: table of contents and index.",
+    "text": "0.5 Navigating the book: table of contents and index.\nTo help the reader navigate the book, we have included a detailed table of contents and an index. For terms that appear frequently throughout the book, the index lists only the page on which each term is defined. For terms commonly referred to by an acronym, the index also reminds readers of the acronym used throughout the book.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#beyond-the-dismal-science.",
+    "href": "index.html#beyond-the-dismal-science.",
+    "title": "Preface",
+    "section": "0.6 Beyond the dismal science.",
+    "text": "0.6 Beyond the dismal science.\nWhile many of our running examples are from economics, in Chapters 3, 6, 7, and 8 we mention several other examples from political science, sociology, or medicine, and Chapter 6 contains a meta-analysis where the chapter’s methods are applied to 13 political-science articles. Overall, the examples discussed in the book cover a diverse set of research questions, such as the effect of free trade agreements on trade, the effect of banning the Islamic veil in French schools on students’ learning, the effect of the entry of extreme-right parties in European parliaments on polarization, or the effect of neoadjuvant chemotherapy for advanced ovarian cancer on mortality.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#computation.",
+    "href": "index.html#computation.",
+    "title": "Preface",
+    "section": "0.7 Computation.",
+    "text": "0.7 Computation.\nTo facilitate the adoption of the methods we review, we mostly focus on estimators that are computed by a precanned software tool in Stata and / or R, and we introduce the reader to the software’s syntax. Those tools are provided freely by the researchers who create them, a crucial yet underappreciated part of the research process. As command developers, we cannot stress how time-consuming it is to create and maintain a command, and answer users’ questions. As there is not always a one-to-one mapping between the authors of a paper that proposes an estimator and the authors of a user-written command, we encourage the readers of this book, whenever they use a user-written command, to cite the command, together with the paper that has proposed the estimator. When the same command is available in Stata and R under two different names, we sometimes generically refer to it using its Stata name.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#conflict-of-interest.",
+    "href": "index.html#conflict-of-interest.",
+    "title": "Preface",
+    "section": "0.8 Conflict of interest.",
+    "text": "0.8 Conflict of interest.\nBoth of us received free Stata licenses from StataCorp.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#acknowledgements.",
+    "href": "index.html#acknowledgements.",
+    "title": "Preface",
+    "section": "0.9 Acknowledgements.",
+    "text": "0.9 Acknowledgements.\nThis book has been used as a reference in courses that we have taught at the OECD, the Ruhr Graduate School of Economics, INED, Sciences Po, the Berlin School of Economics, KU Leuven, Université libre de Bruxelles, UC Louvain, Université de Clermont-Ferrand, the World Bank, Bocconi University, LISER, ENSEA Abidjan, Université de Poitiers, and ISEG (Universidade de Lis-boa). We are grateful to participants in these courses: their comments and questions have greatly improved the book. We are also grateful to Andrea Albanese, Bocar Ba, Jad Beyhum, Damian Clarke, David Drukker, Bruno Ferman, Deepti Goel, Yagan Hazard, Germain Lankoande, Etienne Lehmann, David McKenzie, Matteo Pinna Pintor, Ahmed Tritah, and four anonymous referees for their helpful comments. We also thank Romain Angotti, David Arboleda Cárcamo, Diego Ciccia, Henri Fabre, Felix Knau, Bingxue Li, Mélitine Malézieux, Anzony Quispe, and Doulo Sow for exceptional research assistance. Finally, this book has been nourished by the hundreds of DID practitioners that have reached out to us over the years, with relevant questions that did not seem to be answered anywhere. We hope that this book contains the answers they were looking for.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#誰のためにこの本を書いたのか",
+    "href": "index.html#誰のためにこの本を書いたのか",
+    "title": "Preface",
+    "section": "0.2 誰のためにこの本を書いたのか？",
+    "text": "0.2 誰のためにこの本を書いたのか？\n本書の想定読者は幅広いです。 導入の章では、DIDの基礎と近年のDID研究について優しく紹介しており、第3章では古典的なDIDモデルを徹底的に解説しています。これらの内容は学部上級生に適しているかもしれません。 その後の章では、近年の方法論的発展を深く掘り下げており、大学院生や最新の文献に追いつきたい研究者に適しています。 より上級の読者は、すでに馴染みのある内容かもしれないため、導入部分をスキップしても構いません。 本書の核心となるセクションは比較的自己完結しています。 しかし、AngristとPischke（2009年）の第3章、特にいわゆる「飽和回帰（saturated regression）」の概念にある程度精通していると役立つでしょう。 タイトルの末尾にアスタリスク（*）が付いているセクションや段落は、核心ではない、または技術的に難度の高い内容であり、初読時にはスキップしても構いません。これらの部分は、読者により高度な事前知識を前提としている場合があります。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#教育法考える顔thinking-faceの質問",
+    "href": "index.html#教育法考える顔thinking-faceの質問",
+    "title": "Preface",
+    "section": "0.3 教育法：「考える顔（thinking-face）」の質問",
+    "text": "0.3 教育法：「考える顔（thinking-face）」の質問\n「考える顔」のマークが付いた100問以上の質問が本書全体に散りばめられており、読者が記法を理解し、概念を把握し、導出を追うのに役立ちます。これらの問題は、直後に続く「これから学ぶ内容」に関するものです。 認知科学の多くの研究が、教育者が「まだ教えていないトピック」について学習者にクイズを出す方が、「教えたばかりのトピック」についてクイズを出すよりも学習効果が高いことを示しています。\nこの「考える顔」の質問は、本書の教育法における不可欠な要素です。   独学者は、この質問が出てきたら数分間読む手を止めて、問題について考えてみましょう。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#教授法コンピュータの質問",
+    "href": "index.html#教授法コンピュータの質問",
+    "title": "Preface",
+    "section": "0.4 教授法：コンピュータの質問",
+    "text": "0.4 教授法：コンピュータの質問\n第3章から第8章には、それぞれ章全体を通して使用される実証的な具体例として、コンピュータの画像が付いた約50問の問題があります。これらの問題は、対応するデータセット上で推定を行うことが求められます。 その推定を行うためのStataとRのコードが問題の解答に示されており、これらの実証演習を行うためのStata、R、Pythonのデータセットおよびdoファイルは、本書のサポートサイト（https://credible-answers.github.io/did_book/）で入手できます。\nこれらの推定を実際に実行することで、読者は本書で紹介された理論的概念を実践的な応用へと結びつけることができます。 多くの推定では、ユーザー作成コマンド（パッケージ）を活用するため、ご自身でインストールする必要があります。また、一部のコマンドには依存関係があるため、それらもあわせてインストールする必要があります。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#本書の歩き方目次と索引",
+    "href": "index.html#本書の歩き方目次と索引",
+    "title": "Preface",
+    "section": "0.5 本書の歩き方：目次と索引",
+    "text": "0.5 本書の歩き方：目次と索引\n読者が本書を読み進めやすいよう、詳細な目次と索引を用意しました。 本書全体を通して頻繁に登場する用語については、索引にはその用語が「定義されているページ」のみが記載されています。 また、頭字語（略語）で呼ばれることが多い用語については、索引に本書全体で使用されている頭字語も併記して、読者が確認できるようにしています。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#陰鬱な科学経済学を超えて",
+    "href": "index.html#陰鬱な科学経済学を超えて",
+    "title": "Preface",
+    "section": "0.6 「陰鬱な科学（経済学）」を超えて",
+    "text": "0.6 「陰鬱な科学（経済学）」を超えて\n本書の実証例の多くは経済学からのものですが、第3章、6章、7章、8章では政治学、社会学、医学からのいくつかの例にも言及しており、第6章にはその章の手法を13本の政治学の論文に適用したメタ分析が含まれています。 全体として、本書で議論される例は、自由貿易協定が貿易に与える影響、フランスの学校におけるイスラム教のベール禁止が学生の学習に与える影響、ヨーロッパの議会への極右政党の進出が分極化に与える影響、進行卵巣がんに対する術前化学療法が死亡率に与える影響など、多様な研究課題をカバーしています。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#計算とソフトウェア",
+    "href": "index.html#計算とソフトウェア",
+    "title": "Preface",
+    "section": "0.7 計算とソフトウェア",
+    "text": "0.7 計算とソフトウェア\n私たちがレビューする手法の採用を容易にするため、主にStataやRの既製ソフトウェアツール（パッケージ）で計算できる推定量に焦点を当て、読者にソフトウェアの構文を紹介します。 これらのツールは、開発者である研究者によって無料で提供されており、研究プロセスにおいて極めて重要でありながら、過小評価されがちな部分です。 コマンド開発者として、コマンドを作成・維持し、ユーザーの質問に答えることがどれほど時間を要するか、強調しすぎることはありません。 推定量を提案した論文の著者と、ユーザー作成コマンドの著者が必ずしも1対1で対応しているわけではないため、本書の読者には、ユーザー作成コマンドを使用する際はいつでも、推定量を提案した論文と併せて、そのコマンドも引用することを推奨します。 同じコマンドがStataとRで異なる名前で提供されている場合は、総称としてStataでの名前を使用することがあります。",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preface</span>"
+    ]
+  }
+]
